@@ -312,7 +312,7 @@ const MainPage = () => {
     () =>
       new Connection(
         import.meta.env.VITE_SOLANA_RPC_URL ||
-          "https://lb.drpc.live/solana/AsDUKCdAJU-gvfbFDMFe_ir_kud58KoR8JvhKjINvnIG",
+        "https://lb.drpc.live/solana/AsDUKCdAJU-gvfbFDMFe_ir_kud58KoR8JvhKjINvnIG",
         "confirmed"
       ),
     []
@@ -766,8 +766,7 @@ const MainPage = () => {
           } catch (error: any) {
             console.error("Error in signAllTransactions:", error);
             throw new Error(
-              `Failed to sign transactions: ${
-                error.message || error.toString()
+              `Failed to sign transactions: ${error.message || error.toString()
               }`
             );
           }
@@ -795,19 +794,19 @@ const MainPage = () => {
       if (!isOnCurve(level1Wallet)) {
         throw new Error(
           `Invalid level1 wallet address: ${level1Wallet.toString()} is a PDA. ` +
-            "The referral address must be a wallet address (on-curve), not a PDA."
+          "The referral address must be a wallet address (on-curve), not a PDA."
         );
       }
       if (!isOnCurve(level2Wallet)) {
         throw new Error(
           `Invalid level2 wallet address: ${level2Wallet.toString()} is a PDA. ` +
-            "The referral address must be a wallet address (on-curve), not a PDA."
+          "The referral address must be a wallet address (on-curve), not a PDA."
         );
       }
       if (!isOnCurve(level3Wallet)) {
         throw new Error(
           `Invalid level3 wallet address: ${level3Wallet.toString()} is a PDA. ` +
-            "The referral address must be a wallet address (on-curve), not a PDA."
+          "The referral address must be a wallet address (on-curve), not a PDA."
         );
       }
 
@@ -901,7 +900,7 @@ const MainPage = () => {
         if (!fallbackPDAExists) {
           throw new Error(
             "The program's fallback referral account (nullAddress) has not been initialized. " +
-              "Please contact the admin to initialize the nullAddress account, or use a valid referral link from an existing user."
+            "Please contact the admin to initialize the nullAddress account, or use a valid referral link from an existing user."
           );
         }
       } else {
@@ -1685,6 +1684,11 @@ const MainPage = () => {
         return;
       }
 
+      if (tokenBalance === null || tokenBalance <= 0) {
+        alert("You have 0 tokens. You need tokens to buy slots.");
+        return;
+      }
+
       // For first-time purchases, require a referral link
       if (requiresReferralForPurchase) {
         alert(
@@ -2332,11 +2336,11 @@ const MainPage = () => {
                   {isLoadingBalance
                     ? "Loading..."
                     : tokenBalance !== null
-                    ? tokenBalance.toLocaleString("en-US", {
+                      ? tokenBalance.toLocaleString("en-US", {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })
-                    : "0.00"}
+                      : "0.00"}
                 </div>
               </div>
               <div className="balance-section">
@@ -2346,11 +2350,11 @@ const MainPage = () => {
                     {isLoadingSolBalance
                       ? "Loading..."
                       : solBalance !== null
-                      ? solBalance.toLocaleString("en-US", {
+                        ? solBalance.toLocaleString("en-US", {
                           minimumFractionDigits: 5,
                           maximumFractionDigits: 5,
                         })
-                      : "0.00000"}
+                        : "0.00000"}
                   </span>
                 </div>
               </div>
@@ -2436,11 +2440,9 @@ const MainPage = () => {
                         return (
                           <button
                             key={slotNum}
-                            className={`slot-button-main ${
-                              isSelected ? "selected" : ""
-                            } ${isAvailable ? "available" : ""} ${
-                              shouldBlockSlots ? "disabled-slot" : ""
-                            }`}
+                            className={`slot-button-main ${isSelected ? "selected" : ""
+                              } ${isAvailable ? "available" : ""} ${shouldBlockSlots ? "disabled-slot" : ""
+                              }`}
                             onClick={() => {
                               if (!shouldBlockSlots) {
                                 setSelectedSlot(slotNum);
@@ -2451,8 +2453,8 @@ const MainPage = () => {
                               cycleIncremented
                                 ? "New cycle has started. Wait for tomorrow's slot time."
                                 : slotsSoldOut
-                                ? "All slots for this cycle are sold out"
-                                : undefined
+                                  ? "All slots for this cycle are sold out"
+                                  : undefined
                             }
                           >
                             <div className="slot-btn-title">Slot {slotNum}</div>
@@ -2481,22 +2483,22 @@ const MainPage = () => {
                         disabled={true}
                         title={
                           previousCycleIndex !== null &&
-                          globalData &&
-                          globalData.cycleIndex > previousCycleIndex &&
-                          !(globalData.soldInCycle >= globalData.baseSlotSize)
+                            globalData &&
+                            globalData.cycleIndex > previousCycleIndex &&
+                            !(globalData.soldInCycle >= globalData.baseSlotSize)
                             ? "New cycle has started. You can purchase from tomorrow's slot time."
                             : globalData &&
                               globalData.soldInCycle >= globalData.baseSlotSize
-                            ? "All slots for this cycle are sold out. Wait for the next cycle."
-                            : "Wait for the next cycle."
+                              ? "All slots for this cycle are sold out. Wait for the next cycle."
+                              : "Wait for the next cycle."
                         }
                       >
                         <div className="wait-for-next-cycle-content">
                           <div className="wait-for-next-cycle-title">
                             {previousCycleIndex !== null &&
-                            globalData &&
-                            globalData.cycleIndex > previousCycleIndex &&
-                            !(globalData.soldInCycle >= globalData.baseSlotSize)
+                              globalData &&
+                              globalData.cycleIndex > previousCycleIndex &&
+                              !(globalData.soldInCycle >= globalData.baseSlotSize)
                               ? "New Cycle Started - Purchase Available Tomorrow"
                               : "Wait for Next Cycle"}
                           </div>
@@ -2531,8 +2533,7 @@ const MainPage = () => {
                             handleBuySlot(selectedSlot);
                           } else {
                             alert(
-                              `Slot ${selectedSlot} is not available yet. Please wait until ${
-                                selectedSlot === 1 ? "11:45" : "11:50"
+                              `Slot ${selectedSlot} is not available yet. Please wait until ${selectedSlot === 1 ? "11:45" : "11:50"
                               } AM IST.`
                             );
                           }
@@ -2543,30 +2544,35 @@ const MainPage = () => {
                           (!userInitialized && !hasReferral) ||
                           !userInitialized ||
                           !slotStatus.isSlotTime ||
-                          slotStatus.slotStatus === "waiting"
+                          slotStatus.slotStatus === "waiting" ||
+                          tokenBalance === 0
                         }
                         title={
                           requiresReferralForPurchase
                             ? "Referral address required for first purchase"
                             : !userInitialized && !hasReferral
-                            ? "Referral address required to purchase slots"
-                            : !userInitialized
-                            ? "Please initialize your account first"
-                            : ""
+                              ? "Referral address required to purchase slots"
+                              : !userInitialized
+                                ? "Please initialize your account first"
+                                : tokenBalance === 0
+                                  ? "Insufficient balance to purchase slots"
+                                  : ""
                         }
                       >
                         {isBuying
                           ? "Processing..."
                           : !slotStatus.isSlotTime ||
                             slotStatus.slotStatus === "waiting"
-                          ? "Slots Not Started"
-                          : requiresReferralForPurchase
-                          ? "Referral Required"
-                          : !userInitialized && !hasReferral
-                          ? "Referral Required"
-                          : !userInitialized
-                          ? "Initialize First"
-                          : "Buy Slot"}
+                            ? "Slots Not Started"
+                            : requiresReferralForPurchase
+                              ? "Referral Required"
+                              : !userInitialized && !hasReferral
+                                ? "Referral Required"
+                                : !userInitialized
+                                  ? "Initialize First"
+                                  : tokenBalance === 0
+                                    ? "Insufficient Balance"
+                                    : "Buy Slot"}
                       </button>
                     )}
                   </div>
@@ -2665,29 +2671,29 @@ const MainPage = () => {
                           }
                           title={
                             !slotStatus.isSlotTime ||
-                            slotStatus.slotStatus === "waiting"
+                              slotStatus.slotStatus === "waiting"
                               ? "Slots are not available yet. Please wait until 11:45 AM IST."
                               : requiresReferralForPurchase
-                              ? "Referral address required for first purchase"
-                              : !userInitialized && !hasReferral
-                              ? "Referral address required to purchase slots"
-                              : !userInitialized
-                              ? "Please initialize your account first"
-                              : ""
+                                ? "Referral address required for first purchase"
+                                : !userInitialized && !hasReferral
+                                  ? "Referral address required to purchase slots"
+                                  : !userInitialized
+                                    ? "Please initialize your account first"
+                                    : ""
                           }
                         >
                           {isBuying
                             ? "Processing..."
                             : !slotStatus.isSlotTime ||
                               slotStatus.slotStatus === "waiting"
-                            ? "Slots Not Started"
-                            : requiresReferralForPurchase
-                            ? "Referral Required"
-                            : !userInitialized && !hasReferral
-                            ? "Referral Required"
-                            : !userInitialized
-                            ? "Initialize First"
-                            : "Buy Now"}
+                              ? "Slots Not Started"
+                              : requiresReferralForPurchase
+                                ? "Referral Required"
+                                : !userInitialized && !hasReferral
+                                  ? "Referral Required"
+                                  : !userInitialized
+                                    ? "Initialize First"
+                                    : "Buy Now"}
                         </button>
                       </div>
                     </>
@@ -2782,13 +2788,13 @@ const MainPage = () => {
                   {isLoadingGlobalData
                     ? "..."
                     : (() => {
-                        const currentCycleIndex =
-                          globalData?.cycleIndex ?? cycleIndex;
-                        return currentCycleIndex !== null &&
-                          currentCycleIndex !== undefined
-                          ? Math.round(currentCycleIndex / 5)
-                          : "-";
-                      })()}
+                      const currentCycleIndex =
+                        globalData?.cycleIndex ?? cycleIndex;
+                      return currentCycleIndex !== null &&
+                        currentCycleIndex !== undefined
+                        ? Math.round(currentCycleIndex / 5)
+                        : "-";
+                    })()}
                 </div>
               </div>
               <div className="left-slot-card left-slot-total">
@@ -2820,10 +2826,10 @@ const MainPage = () => {
                 {isLoadingGlobalData
                   ? "..."
                   : globalData
-                  ? (
+                    ? (
                       globalData.baseSlotSize - globalData.soldInCycle
                     ).toLocaleString()
-                  : "-"}
+                    : "-"}
               </div>
             </div>
           </div>
@@ -2847,9 +2853,8 @@ const MainPage = () => {
                   {formatAddress(sponsorWalletAddress || sponsorAddress)}
                 </div>
                 <button
-                  className={`copy-icon-button ${
-                    copiedId === "sponsor" ? "copied" : ""
-                  }`}
+                  className={`copy-icon-button ${copiedId === "sponsor" ? "copied" : ""
+                    }`}
                   onClick={() =>
                     copyToClipboard(
                       sponsorWalletAddress || sponsorAddress,
@@ -2867,8 +2872,8 @@ const MainPage = () => {
                     {isLoadingCycleIndex
                       ? "..."
                       : cycleIndex !== null
-                      ? Math.round(cycleIndex / 5)
-                      : "-"}
+                        ? Math.round(cycleIndex / 5)
+                        : "-"}
                   </span>
                 </button>
                 <button className="slot-button slot-slot">
@@ -2905,9 +2910,8 @@ const MainPage = () => {
                         {`${window.location.origin}${window.location.pathname}?referral=${walletAddressForReferral}`}
                       </div>
                       <button
-                        className={`copy-icon-button ${
-                          copiedId === "referral" ? "copied" : ""
-                        }`}
+                        className={`copy-icon-button ${copiedId === "referral" ? "copied" : ""
+                          }`}
                         onClick={() => {
                           const referralLink = `${window.location.origin}${window.location.pathname}?referral=${walletAddressForReferral}`;
                           copyToClipboard(referralLink, "referral");
@@ -3010,7 +3014,7 @@ const MainPage = () => {
                   padding: "10px 20px",
                   backgroundColor:
                     userAccountData?.referralClaim &&
-                    userAccountData.referralClaim > 0
+                      userAccountData.referralClaim > 0
                       ? "#6b46c1"
                       : "#9ca3af",
                   color: "white",
@@ -3018,7 +3022,7 @@ const MainPage = () => {
                   borderRadius: "8px",
                   cursor:
                     userAccountData?.referralClaim &&
-                    userAccountData.referralClaim > 0
+                      userAccountData.referralClaim > 0
                       ? "pointer"
                       : "not-allowed",
                   fontSize: "14px",
@@ -3026,7 +3030,7 @@ const MainPage = () => {
                   transition: "all 0.2s ease",
                   opacity:
                     userAccountData?.referralClaim &&
-                    userAccountData.referralClaim > 0
+                      userAccountData.referralClaim > 0
                       ? 1
                       : 0.6,
                 }}
@@ -3035,8 +3039,8 @@ const MainPage = () => {
                   ? "Claiming..."
                   : !userAccountData?.referralClaim ||
                     userAccountData.referralClaim === 0
-                  ? "No Reward to Claim"
-                  : "CLAIM REWARD"}
+                    ? "No Reward to Claim"
+                    : "CLAIM REWARD"}
               </button>
             </div>
           </div>
@@ -3085,9 +3089,8 @@ const MainPage = () => {
                     <p className="task-status">Status: {task.status}</p>
                   </div>
                   <button
-                    className={`task-open-button ${
-                      task.completed ? "disabled" : ""
-                    }`}
+                    className={`task-open-button ${task.completed ? "disabled" : ""
+                      }`}
                     onClick={() => openTask(task.id)}
                     disabled={task.completed}
                   >
@@ -3112,9 +3115,8 @@ const MainPage = () => {
 
             {/* Claim Button */}
             <button
-              className={`claim-tasks-button ${
-                tasksCompleted === 3 ? "enabled" : "disabled"
-              }`}
+              className={`claim-tasks-button ${tasksCompleted === 3 ? "enabled" : "disabled"
+                }`}
               disabled={tasksCompleted !== 3}
             >
               <FiLock className="lock-icon" />
@@ -3166,9 +3168,8 @@ const MainPage = () => {
                   </div>
                   <span className="task-name">{task.name}</span>
                   <button
-                    className={`task-action-btn ${
-                      task.completed ? "completed" : ""
-                    }`}
+                    className={`task-action-btn ${task.completed ? "completed" : ""
+                      }`}
                     onClick={() => handleSocialTaskClick(task.id, task.url)}
                     disabled={task.completed}
                   >
@@ -3197,9 +3198,8 @@ const MainPage = () => {
                   <div
                     className="progress-fill"
                     style={{
-                      width: `${
-                        (socialTasksCompleted / socialTasks.length) * 100
-                      }%`,
+                      width: `${(socialTasksCompleted / socialTasks.length) * 100
+                        }%`,
                     }}
                   ></div>
                 </div>
@@ -3208,9 +3208,8 @@ const MainPage = () => {
 
             {/* Claim Button */}
             <button
-              className={`claim-tasks-button ${
-                allSocialTasksCompleted ? "enabled" : "disabled"
-              }`}
+              className={`claim-tasks-button ${allSocialTasksCompleted ? "enabled" : "disabled"
+                }`}
               disabled={!allSocialTasksCompleted || isClaiming}
               onClick={() => claimingPosition && handleClaim(claimingPosition)}
               style={{
