@@ -1,0 +1,288 @@
+/* ===============================
+   EXISTING STYLES (UNCHANGED)
+================================ */
+
+.downline-container-full {
+  background: transparent;
+  min-height: 100vh;
+  padding: 30px;
+  color: #1a1a1a;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.downline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.downline-back-button {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.downline-back-button:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.downline-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #8a2be2 0%, #9370db 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.downline-table {
+  width: 100%;
+}
+
+/* ===============================
+   LEVEL ACCORDION
+================================ */
+
+.level-block {
+  margin-bottom: 12px;
+}
+
+.level-summary-row {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 40px;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(217, 70, 239, 0.15);
+  transition: all 0.2s ease;
+}
+
+.level-summary-row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(217, 70, 239, 0.25);
+}
+
+.level-summary-row div {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.accordion-icon {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #8a2be2;
+}
+
+/* ===============================
+   LEVEL TABLE (ONLY 5 COLUMNS)
+================================ */
+
+.level-table {
+  margin-top: 10px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.table-header {
+  background: linear-gradient(
+    135deg,
+    rgba(138, 43, 226, 0.15),
+    rgba(147, 112, 219, 0.15)
+  );
+  display: grid;
+  grid-template-columns:
+    80px
+    100px
+    2.5fr
+    2.5fr
+    120px;
+  padding: 12px;
+}
+
+.table-header div {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* Rows */
+.table-row {
+  display: grid;
+  grid-template-columns:
+    80px
+    100px
+    2.5fr
+    2.5fr
+    120px;
+  padding: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  align-items: center;
+}
+
+.table-row div {
+  font-size: 13px;
+  color: #1a1a1a;
+  word-break: break-all;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1024px) {
+  .table-header,
+  .table-row {
+    grid-template-columns:
+      60px
+      80px
+      1fr
+      1fr
+      100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .downline-container-full {
+    padding: 20px;
+  }
+
+  .downline-title {
+    font-size: 18px;
+    position: static;
+    transform: none;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .level-summary-row {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+  }
+
+  .accordion-icon {
+    grid-column: span 2;
+  }
+
+  .table-header {
+    display: none;
+  }
+
+  .table-row {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .table-header {
+    display: none;
+  }
+
+  .table-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .table-row div {
+    display: flex;
+    font-size: 13px;
+    color: #1a1a1a;
+    word-break: break-all;
+  }
+
+  /* ===== Labels ===== */
+
+  .table-row div:nth-child(1)::before {
+    content: "S.No : ";
+    font-weight: 600;
+    min-width: 90px;
+  }
+
+  .table-row div:nth-child(2)::before {
+    content: "Level : ";
+    font-weight: 600;
+    min-width: 90px;
+  }
+
+  .table-row div:nth-child(3)::before {
+    content: "Address : ";
+    font-weight: 600;
+    min-width: 90px;
+  }
+
+  .table-row div:nth-child(4)::before {
+    content: "Sponsor : ";
+    font-weight: 600;
+    min-width: 90px;
+  }
+
+  .table-row div:nth-child(5)::before {
+    content: "Total : ";
+    font-weight: 600;
+    min-width: 90px;
+  }
+   .level-summary-row {
+    display: grid;
+    grid-template-columns: 1.2fr 0.6fr 1fr 30px;
+    column-gap: 8px;
+    align-items: center;
+    padding: 14px;
+  }
+
+  .level-summary-row div {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .accordion-icon {
+    grid-column: auto;
+    text-align: right;
+  }
+   .table-row {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .table-row div {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  /* Label + value spacing */
+  .table-row div::before {
+    text-align: left;
+  }
+}

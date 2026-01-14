@@ -1,0 +1,663 @@
+{
+  "version": "0.2.0",
+  "name": "Cycle_Contract",
+  "metadata": {
+    "address": "3Hm8UuHLTrPFU8tvUYDX8ZkzYRszYbVLEJozTBGsXYDJ"
+  },
+  "instructions": [
+    {
+      "name": "initializeUser",
+      "accounts": [
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "userAccount",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "level1",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "level2",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "level3",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "quoteMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "rent",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "associatedTokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "basePriceFp9",
+          "type": "u64"
+        },
+        {
+          "name": "baseSlotSize",
+          "type": "u64"
+        },
+        {
+          "name": "nullAddress",
+          "type": "publicKey"
+        },
+        {
+          "name": "level1",
+          "type": "u64"
+        },
+        {
+          "name": "level2",
+          "type": "u64"
+        },
+        {
+          "name": "level3",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "upgradeCycle",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "rateOfIncrease",
+          "type": "u64"
+        },
+        {
+          "name": "rateOfReturn",
+          "type": "u64"
+        },
+        {
+          "name": "currentBaseSlot",
+          "type": "u64"
+        },
+        {
+          "name": "increseLevel3",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "approveClaimsBatch",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "pos1",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos2",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos3",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos4",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos5",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos6",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos7",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos8",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos9",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        },
+        {
+          "name": "pos10",
+          "isMut": true,
+          "isSigner": false,
+          "isOptional": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "buySlots",
+      "accounts": [
+        {
+          "name": "buyer",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "quoteMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userQuoteAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "elmntVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "position",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "level1",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "level2",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "level3",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "systemProgram",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "qty",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "rescuetoken",
+      "accounts": [
+        {
+          "name": "admin",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "elmntVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "quoteMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userQuoteAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claimreferral",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "elmntVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "quoteMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userQuoteAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "user",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "currentcycle",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim",
+      "accounts": [
+        {
+          "name": "owner",
+          "isMut": true,
+          "isSigner": true
+        },
+        {
+          "name": "global",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "vault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "elmntVault",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "quoteMint",
+          "isMut": false,
+          "isSigner": false
+        },
+        {
+          "name": "userQuoteAta",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "position",
+          "isMut": true,
+          "isSigner": false
+        },
+        {
+          "name": "tokenProgram",
+          "isMut": false,
+          "isSigner": false
+        }
+      ],
+      "args": [
+        {
+          "name": "currentcycle",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Global",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "publicKey"
+          },
+          {
+            "name": "quoteMint",
+            "type": "publicKey"
+          },
+          {
+            "name": "nullAddress",
+            "type": "publicKey"
+          },
+          {
+            "name": "basePriceFp9",
+            "type": "u64"
+          },
+          {
+            "name": "baseSlotSize",
+            "type": "u64"
+          },
+          {
+            "name": "cycleIndex",
+            "type": "u64"
+          },
+          {
+            "name": "rateOfReturn",
+            "type": "u64"
+          },
+          {
+            "name": "rateOfIncreaseSlot",
+            "type": "u64"
+          },
+          {
+            "name": "soldInCycle",
+            "type": "u16"
+          },
+          {
+            "name": "sellingEnabled",
+            "type": "bool"
+          },
+          {
+            "name": "currentCycleOpenedAt",
+            "type": "i64"
+          },
+          {
+            "name": "level1",
+            "type": "u64"
+          },
+          {
+            "name": "level2",
+            "type": "u64"
+          },
+          {
+            "name": "level3",
+            "type": "u64"
+          },
+          {
+            "name": "totalDeposit",
+            "type": "u64"
+          },
+          {
+            "name": "totalWithdwal",
+            "type": "u64"
+          },
+          {
+            "name": "nextCycleEtaUtc",
+            "type": {
+              "option": "i64"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "initialized",
+            "type": "bool"
+          },
+          {
+            "name": "claimed",
+            "type": "bool"
+          },
+          {
+            "name": "adminApproved",
+            "type": "bool"
+          },
+          {
+            "name": "cycleIndex",
+            "type": "u64"
+          },
+          {
+            "name": "slots",
+            "type": "u8"
+          },
+          {
+            "name": "deposited",
+            "type": "u64"
+          },
+          {
+            "name": "purchasedAt",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "publicKey"
+          },
+          {
+            "name": "totalSlots",
+            "type": "u16"
+          },
+          {
+            "name": "totalDeposited",
+            "type": "u64"
+          },
+          {
+            "name": "totalWithdwal",
+            "type": "u64"
+          },
+          {
+            "name": "referralClaim",
+            "type": "u64"
+          },
+          {
+            "name": "noOfCycle",
+            "type": {
+              "vec": "u16"
+            }
+          },
+          {
+            "name": "referral",
+            "type": {
+              "vec": "publicKey"
+            }
+          },
+          {
+            "name": "referree",
+            "type": {
+              "vec": "publicKey"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "PurchaseLot",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "cycleIndex",
+            "type": "u64"
+          },
+          {
+            "name": "slots",
+            "type": "u8"
+          },
+          {
+            "name": "deposited",
+            "type": "u64"
+          },
+          {
+            "name": "purchasedAt",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "CycleSoldOut",
+      "fields": [
+        {
+          "name": "cycleIndex",
+          "type": "u64",
+          "index": false
+        },
+        {
+          "name": "soldOutAt",
+          "type": "i64",
+          "index": false
+        },
+        {
+          "name": "nextCycleEtaUtc",
+          "type": "i64",
+          "index": false
+        }
+      ]
+    }
+  ]
+}

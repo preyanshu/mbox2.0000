@@ -1,0 +1,146 @@
+/* Import MainPage styles to reuse cycle card styles */
+@import "../MainPage/MainPage.css";
+
+.slots-page {
+  min-height: 100vh;
+  background: #d1eafd;
+  color: #1a1a1a;
+  padding: 30px 20px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.slots-page::before {
+  content: '';
+  position: fixed;
+  top: -100px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgb(162, 216, 252) 0%, rgb(166, 216, 250) 30%, rgb(192, 230, 255) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.slots-page::after {
+  content: '';
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgb(169, 221, 255) 0%, rgb(171, 219, 252) 30%, rgb(192, 230, 255) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+@media (min-width: 1024px) {
+  .slots-page {
+    padding: 40px 30px;
+  }
+}
+
+.slots-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.slots-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.slots-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.back-button {
+  background: linear-gradient(90deg, #92d8fe 0%, #8a2be2 100%);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4);
+  background: linear-gradient(90deg, #7fc9fd 0%, #7a1dd9 100%);
+}
+
+.slots-loading,
+.slots-empty {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.slots-empty p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.buy-slots-button {
+  background: linear-gradient(90deg, #92d8fe 0%, #8a2be2 100%);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+}
+
+.buy-slots-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4);
+  background: linear-gradient(90deg, #7fc9fd 0%, #7a1dd9 100%);
+}
+
+/* Cycle section styles - reuse from MainPage */
+.cycle-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .slots-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .cycle-section {
+    grid-template-columns: 1fr;
+  }
+}
+
